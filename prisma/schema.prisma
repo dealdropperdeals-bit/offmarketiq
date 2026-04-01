@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id                        String   @id
+  marketSlug                String
+  businessName              String
+  niche                     String
+  city                      String
+  state                     String
+  zip                       String
+  streetAddress             String
+  phone                     String?
+  websiteUrl                String?
+  googleRating              Float?
+  reviewCount               Int
+  yearsInBusiness           Int
+  employeeEstimate          Int
+  claimedGoogleProfileFlag  Boolean  @default(false)
+  hasWebsiteFlag            Boolean  @default(false)
+  adsActiveFlag             Boolean  @default(false)
+  lowReviewFlag             Boolean  @default(false)
+  lowRatingFlag             Boolean  @default(false)
+  opportunitySignals        String   @default("[]")
+  visibilityScore           Int
+  opportunityScore          Int
+  leadScore                 Int
+  scoreReasons              String   @default("[]")
+  sourceName                String
+  saved                     Boolean  @default(false)
+  hidden                    Boolean  @default(false)
+  tags                      String   @default("[]")
+  notes                     String?
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  @@index([marketSlug])
+  @@index([city, state])
+  @@index([niche])
+  @@index([saved])
+  @@index([hidden])
+}
